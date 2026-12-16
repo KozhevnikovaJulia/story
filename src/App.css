@@ -1,3 +1,38 @@
+:root {
+  --primary: rgb(183, 135, 237);
+  --secondery: white;
+  --text: #faf8f5;
+  --border: #5c4f4d;
+
+  --moloko: #faf8f5;
+  --pesok: #e5d9c8;
+  --shalfei: #8a9a86;
+
+  --standartSize: 16px;
+  --largeSize: 20px;
+  --titleSize: 25px;
+  --bigTitleSize: 35px;
+  --btnHeight: 60px;
+
+  --standartWeighn: 400;
+  --largeWeight: 500;
+  --bigWeight: 700;
+
+  --headerHeight: 70px;
+  --intervalHeigt: 20px;
+  --footerHeight: 500px;
+  --btnHeight: 60px;
+
+  --borderRadius: 40px;
+  --borderRadiusSmall: 20px;
+}
+
 .App {
   text-align: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./assets/images/kartinki24_ru_zvezdnoe_nebo_03.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  margin: 0;
 }

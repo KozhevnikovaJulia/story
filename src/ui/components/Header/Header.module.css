@@ -1,0 +1,46 @@
+@import "../../../App.css";
+
+.bar {
+  background: rgb(183, 135, 237, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: 95%;
+  height: var(--headerHeight);
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  top: 20px;
+  z-index: 1002;
+  backdrop-filter: none;
+  filter: none;
+  border-radius: var(--borderRadiusSmall);
+}
+
+.barContent {
+  width: 85%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.logoBlock {
+  color: var(--text);
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 220px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  width: 60px;
+  height: 60px;
+}
+.phone {
+  display: flex;
+  flex-direction: column;
+}
+.name {
+  font-family: "Great Vibes", cursive;
+  font-size: var(--titleSize);
+}

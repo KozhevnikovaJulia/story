@@ -1,0 +1,19 @@
+@import "../../../../App.css";
+
+.btn {
+  background-color: var(--primary);
+  color: var(--secondery);
+  min-width: 200px;
+  height: var(--btnHeight);
+  border: none;
+  cursor: pointer;
+  font-weight: var(--largeWeight);
+  font-size: var(--titleSize);
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
