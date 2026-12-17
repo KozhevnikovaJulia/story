@@ -3,3 +3,7 @@
   border: none;
   cursor: pointer;
 }
+.btn:disabled {
+  cursor: default;
+  pointer-events: none;
+}
