@@ -4,18 +4,57 @@ import { Header } from "../../components/Header/Header"
 import { questionnaire } from "../../../assets/data/data"
 import { useAppStore } from "../../../store/app.store"
 import { useNavigate } from "react-router-dom"
-import { FiChevronLeft } from "react-icons/fi"
+import { FiChevronLeft, FiCheck } from "react-icons/fi"
+import { HiOutlineArrowRight } from "react-icons/hi"
 import { AnswerOptionCard } from "../../components/answerOptions/AnswerOptionCard/AnswerOptionCard "
 import { ImgButton } from "../../components/common/ImgButton/ImgButton"
+import { QButton } from "../../components/common/QButton/QButton"
+import { InputText } from "../../components/common/InputText/InputText"
+import { ImageDropzone } from "../../components/dropzone/ImageDropzone/ImageDropzone"
+import uni from "../../../assets/images/uni.png"
+import rocket from "../../../assets/images/rocket.png"
+import balet from "../../../assets/images/balet.png"
+import anim from "../../../assets/images/anim.png"
+import crown from "../../../assets/images/crown.png"
+import dance from "../../../assets/images/dance.png"
+import fairy from "../../../assets/images/fairy.png"
+import draw from "../../../assets/images/draw.png"
+import magic from "../../../assets/images/magic.png"
+import book from "../../../assets/images/book.png"
+import ball from "../../../assets/images/ball.png"
+import robot from "../../../assets/images/robot.png"
+import shield from "../../../assets/images/shield.png"
+import dinosaur from "../../../assets/images/dinosaur.png"
+import sun from "../../../assets/images/sun.png"
+import puzzles from "../../../assets/images/puzzles.png"
+import heart from "../../../assets/images/heart.png"
+import { AnswerOptionType } from "../../../types/types"
 
 export const QuestionPage = React.memo(() => {
   const navigate = useNavigate()
+  const flags: Record<string, string> = {
+    uni,
+    rocket,
+    balet,
+    anim,
+    crown,
+    dance,
+    fairy,
+    draw,
+    magic,
+    book,
+    ball,
+    robot,
+    shield,
+    dinosaur,
+    sun,
+    puzzles,
+    heart,
+  }
+
   const { questionNumber, setQuestionNumber, answers, setAnswers } = useAppStore()
   const currentQuestionnaire = questionnaire.find(item => item.questionNumber === questionNumber)
 
-  const onClickNumberBtn = (number: number) => {
-    setQuestionNumber(number)
-  }
   const onClickBack = () => {
     if (questionNumber === 2) {
       navigate(`/`)
@@ -23,6 +62,7 @@ export const QuestionPage = React.memo(() => {
       setQuestionNumber(questionNumber - 1)
     }
   }
+
   const onClickStartOver = () => {
     setAnswers([
       { questionNumber: 1, answer: "" },
@@ -49,126 +89,239 @@ export const QuestionPage = React.memo(() => {
     qNumber !== 10 && setQuestionNumber(qNumber + 1)
   }
 
-  const isOptionSelected = answers.find(item => item.questionNumber === questionNumber)?.answer === "" ? false : true
+  const onChangeChildName = (value: string) => {
+    const newAnswers = answers.map(item => {
+      const selectItem = { ...item }
+      selectItem.answer = value
+      return item.questionNumber === 4 ? selectItem : item
+    })
+    setAnswers(newAnswers)
+  }
+  const onChangeChildHobby = (value: string) => {
+    const newAnswers = answers.map(item => {
+      const selectItem = { ...item }
+      selectItem.answer = value
+      return item.questionNumber === 5 ? selectItem : item
+    })
+    setAnswers(newAnswers)
+  }
+
+  const onChangeEmail = (value: string) => {
+    const newAnswers = answers.map(item => {
+      const selectItem = { ...item }
+      selectItem.answer = value
+      return item.questionNumber === 9 ? selectItem : item
+    })
+    setAnswers(newAnswers)
+  }
+
+  const onChangeConclusion = (value: string) => {
+    const newAnswers = answers.map(item => {
+      const selectItem = { ...item }
+      selectItem.answer = value
+      return item.questionNumber === 7 ? selectItem : item
+    })
+    setAnswers(newAnswers)
+  }
+  const onClickCanSkip = () => {
+    questionNumber !== 10 && setQuestionNumber(questionNumber + 1)
+  }
+  const questionsRemain = 11 - questionNumber
+
+  const onClickHint = (value: string) => {
+    const newAnswers = answers.map(item => {
+      const selectItem = { ...item }
+      selectItem.answer = value
+      return item.questionNumber === questionNumber ? selectItem : item
+    })
+    setAnswers(newAnswers)
+  }
+  const sex = answers[1].answer === "Мальчик" ? "boy" : "girl"
   return (
     <div className={s.wrapper}>
       <Header />
       <div className={s.content}>
         <div className={s.titleBlock}>
           <div className={s.bigTitle}>{currentQuestionnaire?.question}</div>
-          <div className={s.title}>{currentQuestionnaire?.text}</div>
+          <div className={s.text}>{currentQuestionnaire?.text}</div>
         </div>
         <div className={s.card}>
           <div className={s.titleBlock}>
-            <div className={s.text}>{currentQuestionnaire?.action}</div>
-          </div>
-          <div className={s.answerOptions}>
-            {currentQuestionnaire?.answerOptions?.map(item => {
-              return (
-                <div
-                  onClick={() => {
-                    onClickAnswerOptionCard(item.option, questionNumber)
-                  }}
-                >
-                  <AnswerOptionCard answerOption={item} />
-                </div>
-              )
-            })}
+            <div className={s.title}>{currentQuestionnaire?.action}</div>
           </div>
 
+          {currentQuestionnaire?.footnotes && (
+            <div className={s.footnotes}>
+              {currentQuestionnaire?.footnotes?.map(item => {
+                return (
+                  <div className={s.footnote}>
+                    <FiCheck size={20} className={`${s.icon} `} />
+                    {item}
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          {currentQuestionnaire?.answerOptions && (
+            <div className={s.answerOptions}>
+              {currentQuestionnaire?.answerOptions?.slice(0, 3).map(item => {
+                return (
+                  <div
+                    onClick={() => {
+                      onClickAnswerOptionCard(item.option, questionNumber)
+                    }}
+                  >
+                    <AnswerOptionCard answerOption={item} />
+                  </div>
+                )
+              })}
+            </div>
+          )}
+          {currentQuestionnaire?.answerOptions && (
+            <div className={s.answerOptions}>
+              {currentQuestionnaire?.answerOptions?.slice(3).map(item => {
+                return (
+                  <div
+                    onClick={() => {
+                      onClickAnswerOptionCard(item.option, questionNumber)
+                    }}
+                  >
+                    <AnswerOptionCard answerOption={item} />
+                  </div>
+                )
+              })}
+            </div>
+          )}
+          {currentQuestionnaire?.isTextInput && (
+            <div className={s.inputWrap}>
+              <InputText value={answers[3].answer} onChange={onChangeChildName} name={"childName"} widthInputText={"87%"} type={"text"} placeholder={"Введите имя"} />
+
+              <ImgButton
+                isDisabled={answers[3].answer === "" ? true : false}
+                onClick={() => {
+                  onClickAnswerOptionCard(answers[3].answer, questionNumber)
+                }}
+              >
+                <div className={s.btnContContent}>
+                  <span>Продолжить</span>
+                  <HiOutlineArrowRight size={30} className={`${s.faIcon} `} />
+                </div>
+              </ImgButton>
+            </div>
+          )}
+
+          {currentQuestionnaire?.isTextArea && (
+            <div className={s.inputWrap}>
+              <InputText value={answers[4].answer} onChange={onChangeChildHobby} name={"childHobby"} widthInputText={"87%"} heightInputText={"100px"} placeholder={"Расскажите о любимых хобби, привычках, страхах или мечтах"} isArea />
+              <ImgButton
+                isDisabled={false}
+                onClick={() => {
+                  onClickAnswerOptionCard(answers[4].answer, questionNumber)
+                }}
+              >
+                <div className={s.btnContContent}>
+                  <span>Продолжить</span>
+                  <HiOutlineArrowRight size={30} className={`${s.faIcon} `} />
+                </div>
+              </ImgButton>
+            </div>
+          )}
+          {currentQuestionnaire?.uploadingPhoto && (
+            <div className={s.dropzone}>
+              <ImageDropzone
+                onContinue={() => {
+                  questionNumber !== 10 && setQuestionNumber(questionNumber + 1)
+                }}
+              />
+            </div>
+          )}
+
+          {currentQuestionnaire?.isTextAreaConclusion && (
+            <div className={s.inputWrap}>
+              <InputText value={answers[6].answer} onChange={onChangeConclusion} name={"childConclusion"} widthInputText={"87%"} heightInputText={"100px"} placeholder={"Напишите, чему сказка должна научить вашего ребенка"} isArea />
+              <ImgButton
+                isDisabled={false}
+                onClick={() => {
+                  onClickAnswerOptionCard(answers[6].answer, questionNumber)
+                }}
+              >
+                <div className={s.btnContContent}>
+                  <span>Продолжить</span>
+                  <HiOutlineArrowRight size={30} className={`${s.faIcon} `} />
+                </div>
+              </ImgButton>
+            </div>
+          )}
+          {currentQuestionnaire?.isTextInputEmail && (
+            <div className={s.inputWrap}>
+              <InputText value={answers[9].answer} onChange={onChangeEmail} name={"email"} widthInputText={"87%"} type={"text"} placeholder={"Введите ваш e-mail"} />
+              <ImgButton
+                isDisabled={false}
+                onClick={() => {
+                  onClickAnswerOptionCard(answers[9].answer, questionNumber)
+                }}
+              >
+                <div className={s.btnContContent}>
+                  <span>Создать сказку</span>
+                  <HiOutlineArrowRight size={30} className={`${s.faIcon} `} />
+                </div>
+              </ImgButton>
+            </div>
+          )}
+
+          {currentQuestionnaire?.hints && (
+            <div className={s.hints}>
+              {currentQuestionnaire?.hints
+                .filter((item): item is AnswerOptionType => (item.sex !== undefined ? item.sex === sex : true))
+                .map(item => {
+                  return (
+                    <div
+                      className={s.hint}
+                      onClick={() => {
+                        onClickHint(item.option)
+                      }}
+                    >
+                      <img className={s.img} src={flags[item.img]} alt={"png"}></img>
+                      {item.option}
+                    </div>
+                  )
+                })}
+            </div>
+          )}
+          {currentQuestionnaire?.canSkip === true && (
+            <div className={s.btnWrap}>
+              <ImgButton isDisabled={false} onClick={onClickCanSkip}>
+                <div className={s.btnContent}>
+                  <span>Можно пропустить</span>
+                </div>
+              </ImgButton>
+            </div>
+          )}
+
           <div className={s.qBtns}>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(1)
-              }}
-            >
-              <div className={questionNumber === 1 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 1 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>1</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(2)
-              }}
-            >
-              <div className={questionNumber === 2 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 2 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>2</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(3)
-              }}
-            >
-              <div className={questionNumber === 3 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 3 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>3</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(4)
-              }}
-            >
-              <div className={questionNumber === 4 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 4 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>4</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(5)
-              }}
-            >
-              <div className={questionNumber === 5 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 5 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>5</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(6)
-              }}
-            >
-              <div className={questionNumber === 6 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 6 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>6</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(7)
-              }}
-            >
-              <div className={questionNumber === 7 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 7 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>7</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(7)
-              }}
-            >
-              <div className={questionNumber === 8 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 8 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>8</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(9)
-              }}
-            >
-              <div className={questionNumber === 9 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 9 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>9</div>
-            </ImgButton>
-            <ImgButton
-              isDisabled={true}
-              onClick={() => {
-                onClickNumberBtn(10)
-              }}
-            >
-              <div className={questionNumber === 10 ? `${s.btnNumberContent} ${s.currentNumber}` : questionNumber > 10 ? `${s.btnNumberContent} ${s.answeredNumber}` : s.btnNumberContent}>10</div>
-            </ImgButton>
+            <QButton number={1} />
+            <QButton number={2} />
+            <QButton number={3} />
+            <QButton number={4} />
+            <QButton number={5} />
+            <QButton number={6} />
+            <QButton number={7} />
+            <QButton number={8} />
+            <QButton number={9} />
+            <QButton number={10} />
           </div>
 
           <div className={s.titleBlock}>
             <div className={s.title}>Ваша сказка почти готова</div>
-            <div className={s.text}>Ещё 9 вопросов — и мы создадим уникальную историю для вашего ребёнка</div>
+            <div className={s.text}>Ещё {questionsRemain} вопросов — и мы создадим уникальную историю для вашего ребёнка</div>
           </div>
         </div>
 
         <div className={s.btns}>
           <ImgButton isDisabled={false} onClick={onClickBack}>
             <div className={s.btnContent}>
-              <FiChevronLeft size={30} className={`${s.faIcon} `} />
+              <FiChevronLeft size={30} className={`${s.шcon} `} />
               <span>Назад</span>
             </div>
           </ImgButton>

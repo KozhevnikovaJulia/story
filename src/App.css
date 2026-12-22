@@ -1,13 +1,10 @@
 :root {
   --primary: rgb(183, 135, 237);
-  --secondery: white;
-  --text: #faf8f5;
-  --border: #5c4f4d;
-  --bg: #1a0f2e;
-
-  --moloko: #faf8f5;
-  --pesok: #e5d9c8;
-  --shalfei: #8a9a86;
+  --secondery: rgb(255, 255, 255);
+  --text: rgb(255, 255, 255);
+  --textSecondery: rgba(255, 255, 255, 0.7);
+  --border: rgba(202, 189, 243, 0.2);
+  --bg: rgb(26, 15, 46);
 
   --standartSize: 16px;
   --largeSize: 20px;

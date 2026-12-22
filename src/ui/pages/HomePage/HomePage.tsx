@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import { HiOutlineArrowRight } from "react-icons/hi"
+import { FiCheck } from "react-icons/fi"
 import s from "./HomePage.module.css"
 import video from "../../../assets/images/video-demo-3.mp4"
 import { ImgButton } from "../../components/common/ImgButton/ImgButton"
@@ -61,11 +62,18 @@ export const HomePage = React.memo(() => {
         <div className={s.questionnaireBlock}>
           <div className={s.titleBlock}>
             <div className={s.bigTitle}>{questionnaire[0].question}</div>
-            <div className={s.bonuses}>
-              <div className={s.bonus}>Займёт не больше минуты</div>
-              <div className={s.bonus}>PDF будет готов уже через 30 минут</div>
-              <div className={s.bonus}>Если понравится результат — то можно заказать книгу в твёрдом переплёте с доставкой по РФ</div>
-            </div>
+            {questionnaire[0]?.footnotes && (
+              <div className={s.footnotes}>
+                {questionnaire[0]?.footnotes?.map(item => {
+                  return (
+                    <div className={s.footnote}>
+                      <FiCheck size={20} className={`${s.icon} `} />
+                      {item}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
 
             <div className={s.title}>{questionnaire[0].action}</div>
             <div className={s.answerOptions}>

@@ -1,3 +1,5 @@
+import { QuestionnaireType } from "../../types/types"
+
 export const reviews = [
   {
     video: "v1",
@@ -22,7 +24,7 @@ export const examples = [
   { img: "pic3", discr: "Паша улыбнулся и подумал: даже маленький помощник может сделать большое добро." },
   { img: "pic4", discr: "Аня легла в кроватку и улыбнулась: теперь она знала, что волшебная принцесса — это та, кто помогает другим." },
 ]
-export const questionnaire = [
+export const questionnaire: QuestionnaireType[] = [
   {
     questionNumber: 1,
     question: "Ответьте на несколько вопросов — и мы создадим персональную книгу про вашего ребёнка",
@@ -30,11 +32,12 @@ export const questionnaire = [
     action: "Выберите возраст вашего ребёнка",
     answerOptions: [
       { img: "baby", option: "0-2 года" },
-      { img: "chiдв", option: "3-5 лет" },
+      { img: "girl", option: "3-5 лет" },
       { img: "bigChild", option: "6-9 лет" },
-      { img: "teenager", option: "10+ лет" },
-      { img: "adult", option: "18+ лет" },
+      { img: "teen", option: "10+ лет" },
+      { img: "woman", option: "18+ лет" },
     ],
+    footnotes: ["Займёт не больше минуты", "PDF будет готов уже через 30 минут", "Если понравится результат — то можно заказать книгу в твёрдом переплёте с доставкой по РФ"],
     canSkip: false,
   },
   {
@@ -44,9 +47,9 @@ export const questionnaire = [
     action: "Выберите пол ребёнка",
     answerOptions: [
       { img: "boy", option: "Мальчик" },
-      { img: "girl", option: "Девочка" },
+      { img: "girl2", option: "Девочка" },
     ],
-    hints: ["Сюжет адаптируется под интересы мальчиков и девочек"],
+    footnotes: ["Сюжет адаптируется под интересы мальчиков и девочек"],
 
     canSkip: false,
   },
@@ -56,29 +59,84 @@ export const questionnaire = [
     text: "Одна из первых деталей, которую ребёнок узнает на иллюстрациях",
     action: "Выберите цвет глаз",
     answerOptions: [
-      { img: "boy", option: "Карие" },
-      { img: "girl", option: "Голубые" },
-      { img: "boy", option: "Зеленые" },
-      { img: "girl", option: "Серые" },
-      { img: "boy", option: "Другой" },
+      { img: "brownEye", option: "Карие" },
+      { img: "blueEye", option: "Голубые" },
+      { img: "greenEye", option: "Зеленые" },
+      { img: "greyEye", option: "Серые" },
+      { img: "colorEye", option: "Другой" },
     ],
     canSkip: false,
   },
-  { questionNumber: 4, question: "Как назовём главного героя?", text: "Как зовут вашего ребенка?", action: "Введите имя ребенка", answerOptions: [], isTextInput: true, canSkip: false },
-  { questionNumber: 5, question: "Добавим в сказку то, что он любит", text: "Добавьте его любимые темы, персонажей и интересы", action: "Укажите интересы ребёнка", answerOptions: [], isTextArea: true, hints: ["Динозавры", "Космос", "Футбол", "Роботы", "Машины", "Рыцари", "Конструкторы", "Пиратыи", "Драконы", "Путешествия"], canSkip: true },
+  {
+    questionNumber: 4,
+    question: "Как назовём главного героя?",
+    text: "Как зовут вашего ребенка?",
+    action: "Введите имя ребенка",
+    footnotes: ["Введите настоящее имя — так ребёнку будет интереснее", "Можно указать ласковое имя, как вы обычно зовёте", "Проверьте написание — имя будет на каждой странице"],
+    isTextInput: true,
+    canSkip: false,
+  },
+  {
+    questionNumber: 5,
+    question: "Добавим в сказку то, что он любит",
+    text: "Добавьте его любимые темы, персонажей и интересы",
+    action: "Укажите интересы ребёнка",
+    isTextArea: true,
+
+    hints: [
+      { img: "dinosaur", option: "Динозавры", sex: "boy" },
+      { img: "rocket", option: "Космос", sex: "boy" },
+      { img: "ball", option: "Футбол", sex: "boy" },
+      { img: "robot", option: "Роботы", sex: "boy" },
+      { img: "", option: "Машины", sex: "boy" },
+      { img: "shield", option: "Рыцари", sex: "boy" },
+      { img: "constructor", option: "Конструкторы", sex: "boy" },
+      { img: "", option: "Пираты", sex: "boy" },
+      { img: "", option: "Драконы", sex: "boy" },
+      { img: "", option: "Путешествия", sex: "boy" },
+      { img: "uni", option: "Единороги", sex: "girl" },
+      { img: "fairy", option: "Феи", sex: "girl" },
+      { img: "crown", option: "Принцессы", sex: "girl" },
+      { img: "balet", option: "Балет", sex: "girl" },
+      { img: "draw", option: "Рисование", sex: "girl" },
+      { img: "anim", option: "Животные", sex: "girl" },
+      { img: "dance", option: "Танцы", sex: "girl" },
+      { img: "puzzles", option: "Головоломки", sex: "girl" },
+      { img: "book", option: "Сказки", sex: "girl" },
+      { img: "magic", option: "Магия", sex: "girl" },
+    ],
+    canSkip: true,
+  },
   {
     questionNumber: 6,
     question: "Пусть в сказке будут препятствия?",
     text: "Герой может преодолевать трудности — или жить в мире, где всё спокойно и безопасно",
     action: "Хотите добавить препятствия в сказку?",
     answerOptions: [
-      { img: "boy", option: "Да, герой справится с ними добротой и смелостью" },
-      { img: "girl", option: "Нет, пусть сказка будет только добрая" },
-      { img: "boy", option: "Доверяю выбор вам!" },
+      { img: "shield", option: "Да, герой справится с ними добротой и смелостью" },
+      { img: "heart", option: "Нет, пусть сказка будет только добрая" },
+      { img: "wand", option: "Доверяю выбор вам!" },
     ],
     canSkip: false,
   },
-  { questionNumber: 7, question: "Чему ребёнок должен научиться из сказки?", text: "Поле можно оставить пустым — мы сами подберём красивый и добрый посыл, который подойдёт вашему ребёнку.", action: "Укажите урок сказки", answerOptions: [], isTextArea: true, hints: ["Дружба важнее всего", "Будь смелым", "Верь в себя", "Добро возвращается", "Не сдавайся", "Ошибки ведут к знаниям", "Делись с ругими", "Терпение ведет к успеху"], canSkip: true },
+  {
+    questionNumber: 7,
+    question: "Чему ребёнок должен научиться из сказки?",
+    text: "Поле можно оставить пустым — мы сами подберём красивый и добрый посыл, который подойдёт вашему ребёнку.",
+    action: "Укажите урок сказки",
+    isTextAreaConclusion: true,
+    hints: [
+      { img: "friend", option: "Дружба важнее всего" },
+      { img: "boy", option: "Будь смелым" },
+      { img: "sun", option: "Верь в себя" },
+      { img: "heart", option: "Добро возвращается" },
+      { img: "boy", option: "Не сдавайся" },
+      { img: "boy", option: "Ошибки ведут к знаниям" },
+      { img: "boy", option: "Делись с ругими" },
+      { img: "boy", option: "Терпение ведет к успеху" },
+    ],
+    canSkip: true,
+  },
   {
     questionNumber: 8,
     question: "В каком стиле нарисовать сказку?",
@@ -94,6 +152,15 @@ export const questionnaire = [
     ],
     canSkip: false,
   },
-  { questionNumber: 9, question: "Загрузите фото ребёнка", text: "Оно станет основой для главного героя сказки — ваш ребёнок узнает себя с первой страницы", action: "Загрузите фотографию", uploadingPhoto: true, canSkip: false },
-  { questionNumber: 10, question: "", text: "", action: "" },
+  {
+    questionNumber: 9,
+    question: "Загрузите фото ребёнка",
+    text: "Оно станет основой для главного героя сказки — ваш ребёнок узнает себя с первой страницы",
+    action: "Загрузите фотографию",
+    footnotes: ["Выберите чёткое фото хорошего качества, где лицо ребёнка видно полностью", "Натуральная эмоция — лучшее решение. Избегайте гримас, плача или чрезмерно наигранных эмоций", "Обратите внимание на одежду — она тоже станет частью образа героя сказки. Выбирайте фото, где ребёнок одет опрятно и интересно"],
+
+    uploadingPhoto: true,
+    canSkip: false,
+  },
+  { questionNumber: 10, question: "Готово! Куда прислать сказку?", text: "Укажите e-mail — мы пришлём на него ссылку для скачивания вашей сказки", action: "Введите ваш e-mail", isTextInputEmail: true, canSkip: false },
 ]
