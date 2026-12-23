@@ -24,11 +24,17 @@ import book from "../../../assets/images/book.png"
 import ball from "../../../assets/images/ball.png"
 import robot from "../../../assets/images/robot.png"
 import shield from "../../../assets/images/shield.png"
-import dinosaur from "../../../assets/images/dinosaur.png"
+import dino from "../../../assets/images/dino.png"
+import palm from "../../../assets/images/palm.png"
+import lego from "../../../assets/images/lego.png"
 import sun from "../../../assets/images/sun.png"
-import puzzles from "../../../assets/images/puzzles.png"
+import pirat from "../../../assets/images/sun.png"
+import dragon from "../../../assets/images/dragon.png"
+import car from "../../../assets/images/car.png"
+import puzzles from "../../../assets/images/pirat.png"
 import heart from "../../../assets/images/heart.png"
 import { AnswerOptionType } from "../../../types/types"
+import { useMediaQuery } from "../../../hooks/useMediaQuery"
 
 export const QuestionPage = React.memo(() => {
   const navigate = useNavigate()
@@ -46,10 +52,15 @@ export const QuestionPage = React.memo(() => {
     ball,
     robot,
     shield,
-    dinosaur,
+    dino,
     sun,
     puzzles,
     heart,
+    palm,
+    lego,
+    pirat,
+    car,
+    dragon,
   }
 
   const { questionNumber, setQuestionNumber, answers, setAnswers } = useAppStore()
@@ -137,6 +148,8 @@ export const QuestionPage = React.memo(() => {
     setAnswers(newAnswers)
   }
   const sex = answers[1].answer === "Мальчик" ? "boy" : "girl"
+
+  const isMobile = useMediaQuery("(max-width: 800px)")
   return (
     <div className={s.wrapper}>
       <Header />
@@ -195,7 +208,7 @@ export const QuestionPage = React.memo(() => {
           )}
           {currentQuestionnaire?.isTextInput && (
             <div className={s.inputWrap}>
-              <InputText value={answers[3].answer} onChange={onChangeChildName} name={"childName"} widthInputText={"87%"} type={"text"} placeholder={"Введите имя"} />
+              <InputText value={answers[3].answer} onChange={onChangeChildName} name={"childName"} widthInputText={isMobile ? "97%" : "87%"} type={"text"} placeholder={"Введите имя"} />
 
               <ImgButton
                 isDisabled={answers[3].answer === "" ? true : false}
@@ -213,7 +226,7 @@ export const QuestionPage = React.memo(() => {
 
           {currentQuestionnaire?.isTextArea && (
             <div className={s.inputWrap}>
-              <InputText value={answers[4].answer} onChange={onChangeChildHobby} name={"childHobby"} widthInputText={"87%"} heightInputText={"100px"} placeholder={"Расскажите о любимых хобби, привычках, страхах или мечтах"} isArea />
+              <InputText value={answers[4].answer} onChange={onChangeChildHobby} name={"childHobby"} widthInputText={isMobile ? "97%" : "87%"} heightInputText={"100px"} placeholder={"Расскажите о любимых хобби, привычках, страхах или мечтах"} isArea />
               <ImgButton
                 isDisabled={false}
                 onClick={() => {
@@ -239,7 +252,7 @@ export const QuestionPage = React.memo(() => {
 
           {currentQuestionnaire?.isTextAreaConclusion && (
             <div className={s.inputWrap}>
-              <InputText value={answers[6].answer} onChange={onChangeConclusion} name={"childConclusion"} widthInputText={"87%"} heightInputText={"100px"} placeholder={"Напишите, чему сказка должна научить вашего ребенка"} isArea />
+              <InputText value={answers[6].answer} onChange={onChangeConclusion} name={"childConclusion"} widthInputText={isMobile ? "97%" : "87%"} heightInputText={"100px"} placeholder={"Напишите, чему сказка должна научить вашего ребенка"} isArea />
               <ImgButton
                 isDisabled={false}
                 onClick={() => {
@@ -255,7 +268,7 @@ export const QuestionPage = React.memo(() => {
           )}
           {currentQuestionnaire?.isTextInputEmail && (
             <div className={s.inputWrap}>
-              <InputText value={answers[9].answer} onChange={onChangeEmail} name={"email"} widthInputText={"87%"} type={"text"} placeholder={"Введите ваш e-mail"} />
+              <InputText value={answers[9].answer} onChange={onChangeEmail} name={"email"} widthInputText={isMobile ? "97%" : "87%"} type={"text"} placeholder={"Введите ваш e-mail"} />
               <ImgButton
                 isDisabled={false}
                 onClick={() => {
@@ -321,7 +334,7 @@ export const QuestionPage = React.memo(() => {
         <div className={s.btns}>
           <ImgButton isDisabled={false} onClick={onClickBack}>
             <div className={s.btnContent}>
-              <FiChevronLeft size={30} className={`${s.шcon} `} />
+              <FiChevronLeft size={30} className={`${s.faIcon} `} />
               <span>Назад</span>
             </div>
           </ImgButton>

@@ -11,6 +11,10 @@ import { ExampleCard } from "../../components/example/ExampleCard/ExampleCard"
 import { AnswerOptionCard } from "../../components/answerOptions/AnswerOptionCard/AnswerOptionCard "
 import { useAppStore } from "../../../store/app.store"
 import { useNavigate } from "react-router-dom"
+import { Photos } from "../../components/photos/Photos/Photos"
+import { FAQ } from "../../components/faq/FAQ/FAQ"
+import { useMediaQuery } from "../../../hooks/useMediaQuery"
+import { Link } from "react-scroll"
 
 export const HomePage = React.memo(() => {
   const { answers, setAnswers, setQuestionNumber } = useAppStore()
@@ -27,7 +31,7 @@ export const HomePage = React.memo(() => {
     setQuestionNumber(2)
     navigate("/questionnaire")
   }
-
+  const isMobile = useMediaQuery("(max-width: 800px)")
   return (
     <div className={s.wrapper}>
       <Header />
@@ -38,13 +42,16 @@ export const HomePage = React.memo(() => {
               Сказка, в которой <span className={s.colorText}>ваш ребёнок — главный герой</span>
             </div>
 
-            <div className={s.title}>История с уникальным сюжетом, внешностью и характером вашего малыша. Он узнает себя на каждой странице — книга, которую перечитывают снова и снова</div>
-            <ImgButton isDisabled={false} onClick={onClickCreateStory}>
-              <div className={s.btnContent}>
-                <span>Создать сказку</span>
-                <HiOutlineArrowRight size={30} className={`${s.faIcon} `} />
-              </div>
-            </ImgButton>
+            <div className={s.title2}>История с уникальным сюжетом, внешностью и характером вашего малыша. Он узнает себя на каждой странице — книга, которую перечитывают снова и снова</div>
+
+            <Link activeClass="active" to="questionnaireBlock" spy={true} smooth={true} offset={50} duration={500}>
+              <ImgButton isDisabled={false} onClick={onClickCreateStory}>
+                <div className={s.btnContent}>
+                  <span>Создать сказку</span>
+                  <HiOutlineArrowRight size={30} className={`${s.faIcon} `} />
+                </div>
+              </ImgButton>
+            </Link>
           </div>
           <div className={s.video}>
             <video autoPlay muted loop playsInline>
@@ -53,13 +60,15 @@ export const HomePage = React.memo(() => {
           </div>
         </div>
 
-        <div className={`${s.block} ${s.reviewsBlock}`}>
-          {reviews.map(item => {
-            return <ReviewCard review={item} />
-          })}
-        </div>
+        {!isMobile && (
+          <div className={`${s.block} ${s.reviewsBlock}`}>
+            {reviews.map(item => {
+              return <ReviewCard review={item} />
+            })}
+          </div>
+        )}
 
-        <div className={s.questionnaireBlock}>
+        <div className={s.questionnaireBlock} id={"questionnaireBlock"}>
           <div className={s.titleBlock}>
             <div className={s.bigTitle}>{questionnaire[0].question}</div>
             {questionnaire[0]?.footnotes && (
@@ -116,6 +125,31 @@ export const HomePage = React.memo(() => {
               return <ExampleCard example={item} />
             })}
           </div>
+        </div>
+
+        <div className={`${s.block}`}>
+          <div className={s.titleBlock}>
+            <div className={s.bigTitle}>От фото до сказки - рукой подать</div>
+            <div className={s.title}>Одна фотография и несколько ответов - и у вас уникальная история про вашего малыша</div>
+          </div>
+        </div>
+
+        {!isMobile && (
+          <div className={`${s.block}`}>
+            <div className={s.titleBlock}>
+              <div className={s.bigTitle}>Фабрика сказок</div>
+              <div className={s.title}>Волшебство...</div>
+            </div>
+            <Photos />
+          </div>
+        )}
+
+        <div className={`${s.block}`}>
+          <div className={s.titleBlock}>
+            <div className={s.bigTitle}>Частые вопросы</div>
+            <div className={s.title}>Все, что важно знать - коротко и по делу</div>
+          </div>
+          <FAQ />
         </div>
       </div>
     </div>

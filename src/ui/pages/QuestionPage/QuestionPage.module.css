@@ -33,11 +33,14 @@
   color: var(--secondery);
   width: 100%;
 }
+
 .title {
-  font-size: var(--titleSize);
-  color: var(--secondery);
+  font-size: var(--largeSize);
+  font-weight: var(--bigWeight);
+  color: var(--textSecondery);
   width: 100%;
 }
+
 .text {
   font-size: var(--standartSize);
   color: var(--textSecondery);
@@ -80,6 +83,7 @@
   justify-content: center;
   gap: var(--intervalHeigt);
   margin-bottom: var(--intervalHeigt);
+  flex-wrap: wrap;
 }
 .hints {
   display: flex;
@@ -180,5 +184,29 @@
   }
   100% {
     transform: translateX(0);
+  }
+}
+
+@media (max-width: 1400px) {
+  .card {
+    width: 100%;
+  }
+}
+@media (max-width: 800px) {
+  .card {
+    width: 100%;
+  }
+  .answerOptions {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .titleBlock {
+    width: 100%;
+  }
+  .btnContent {
+    width: 200px;
+  }
+  .btnContContent {
+    width: 200px;
   }
 }

@@ -1,0 +1,33 @@
+@import "../../../../App.css";
+
+.wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+}
+.photo {
+  width: 300px;
+  height: 300px;
+  margin-bottom: 10px;
+  background-color: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--border);
+  border-radius: var(--borderRadiusSmall);
+  box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0.1);
+}
+.long {
+  height: 600px;
+}
+.img {
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+}

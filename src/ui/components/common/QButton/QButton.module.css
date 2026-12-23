@@ -31,3 +31,9 @@
 .faIcon {
   color: var(--secondery);
 }
+@media (max-width: 800px) {
+  .btnNumberContent {
+    width: 20px;
+    height: 20px;
+  }
+}

@@ -70,7 +70,6 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   min-height: calc(100vh - var(--headerHeight));
   width: 100%;
   text-align: start;
@@ -79,21 +78,26 @@
 .reviewsBlock {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
   margin-bottom: var(--intervalHeigt);
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .examplesBlock {
   display: flex;
   flex-direction: column;
   justify-content: center;
   margin-bottom: var(--intervalHeigt);
+  flex-wrap: wrap;
 }
 .row {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
   align-items: start;
   width: 100%;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .questionnaireBlock {
   min-height: 100vh;
@@ -122,8 +126,15 @@
   width: 100%;
 }
 .title {
+  font-size: var(--largeSize);
+  font-weight: var(--bigWeight);
+  color: var(--textSecondery);
+  width: 100%;
+}
+.title2 {
   font-size: var(--titleSize);
-  color: var(--secondery);
+  font-weight: var(--bigWeight);
+  color: var(--textSecondery);
   width: 100%;
 }
 .text {
@@ -235,4 +246,39 @@
   margin-right: 10px;
 }
 .answerOptions {
+}
+
+@media (max-width: 1400px) {
+  .questionnaireBlock {
+    width: 100%;
+  }
+  .video {
+    width: 400px;
+    height: 300px;
+  }
+  .start {
+    width: 70%;
+  }
+}
+@media (max-width: 800px) {
+  .questionnaireBlock {
+    width: 100%;
+  }
+
+  .startBlock {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .start {
+    width: 100%;
+  }
+  .video {
+    width: 100%;
+  }
+  .answerOptions,
+  .answerOptions2 {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
 }

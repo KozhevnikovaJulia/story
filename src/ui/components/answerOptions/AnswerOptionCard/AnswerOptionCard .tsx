@@ -5,7 +5,7 @@ import { AnswerOptionType } from "../../../../types/types"
 import boy from "../../../../assets/images/boy.png"
 import girl from "../../../../assets/images/girl.png"
 import girl2 from "../../../../assets/images/girl2.png"
-import baby from "../../../../assets/images/baby.png"
+import boy2 from "../../../../assets/images/boy2.png"
 import bigChild from "../../../../assets/images/bigChild.png"
 import teen from "../../../../assets/images/teen.png"
 import woman from "../../../../assets/images/woman2.png"
@@ -31,7 +31,7 @@ export const AnswerOptionCard = React.memo(({ answerOption }: PropsType) => {
     boy,
     girl,
     girl2,
-    baby,
+    boy2,
     bigChild,
     teen,
     woman,

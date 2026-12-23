@@ -25,9 +25,7 @@ export const ReviewCard = React.memo(({ review }: PropsType) => {
     <div className={s.wrapper}>
       <div className={s.card}>
         <div className={s.video}>
-          <video autoPlay muted loop playsInline>
-            <source src={flags[review.video]} type="video/mp4" />
-          </video>
+          <video autoPlay muted loop playsInline src="img/creators/blogger-kristitheone-avatar.mp4" onError={e => console.error("video error", e.currentTarget.error)} onLoadedData={() => console.log("video loaded")}></video>
         </div>
         <div className={s.text}>{review.author}</div>
       </div>

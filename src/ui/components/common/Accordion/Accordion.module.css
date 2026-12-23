@@ -1,0 +1,39 @@
+@import "../../../../App.css";
+
+.audienceAccordionDetails {
+  z-index: 1000;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: var(--standartSize);
+  color: var(--textSecondery);
+  background-color: var(--bg);
+}
+
+.audienceAccordionDetails.open {
+  grid-template-rows: 1fr;
+  padding: 10px;
+}
+
+.audienceAccordionInner {
+  overflow: hidden;
+  min-height: 0;
+}
+.accordionHead {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  color: var(--text);
+  font-weight: var(--bigWeight);
+  background-color: var(--bg);
+}
+.accordionWrapper {
+  width: 100%;
+  position: relative;
+  border-bottom: 2px solid var(--border);
+  text-align: start;
+}
+
+.accIcon {
+  color: var(--textSecondery);
+}
