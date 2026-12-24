@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react"
 import s from "./ExampleCard.module.css"
 import { useLocation, useNavigate } from "react-router-dom"
-import logo from "../../../assets/images/book.jpg"
 import { ExampleType } from "../../../../types/types"
 import pic1 from "../../../../assets/images/pic1.webp"
 import pic2 from "../../../../assets/images/pic2.webp"

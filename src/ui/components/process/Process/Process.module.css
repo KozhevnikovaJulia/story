@@ -1,0 +1,46 @@
+@import "../../../../App.css";
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: var(--intervalHeigt);
+}
+.wrap {
+  display: flex;
+  flex-direction: row;
+}
+.item {
+  min-width: 150px;
+}
+.text {
+  font-size: var(--standartSize);
+  color: var(--textSecondery);
+  width: 150px;
+}
+.img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+.icon {
+  color: var(--primary);
+  margin: var(--intervalHeigt);
+}
+.rotate {
+  transform: rotate(210deg); /* or any angle */
+  transition: transform 0.3s ease; /* optional smooth animation */
+}
+.rotate2 {
+  transform: rotate(130deg); /* or any angle */
+  transition: transform 0.3s ease; /* optional smooth animation */
+}
+.up {
+  margin-bottom: 100px;
+}
+.down {
+  margin-top: 100px;
+}

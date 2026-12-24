@@ -5,10 +5,11 @@ import { useAppStore } from "../../../../store/app.store"
 
 type PropsType = {
   number: number
+  questionNumber: number
 }
 
-export const QButton = React.memo(({ number }: PropsType) => {
-  const { questionNumber, setQuestionNumber } = useAppStore()
+export const QButton = React.memo(({ number, questionNumber }: PropsType) => {
+  const { setQuestionNumber } = useAppStore()
 
   const onClickNumberBtn = () => {
     setQuestionNumber(number)

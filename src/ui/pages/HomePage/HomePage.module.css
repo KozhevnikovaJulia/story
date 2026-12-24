@@ -245,7 +245,8 @@
   color: var(--secondery);
   margin-right: 10px;
 }
-.answerOptions {
+.processBlock {
+  margin-bottom: var(--intervalHeigt);
 }
 
 @media (max-width: 1400px) {

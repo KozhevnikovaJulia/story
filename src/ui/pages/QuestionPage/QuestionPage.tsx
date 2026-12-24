@@ -20,7 +20,7 @@ import dance from "../../../assets/images/dance.png"
 import fairy from "../../../assets/images/fairy.png"
 import draw from "../../../assets/images/draw.png"
 import magic from "../../../assets/images/magic.png"
-import book from "../../../assets/images/book.png"
+import book from "../../../assets/images/book2.png"
 import ball from "../../../assets/images/ball.png"
 import robot from "../../../assets/images/robot.png"
 import shield from "../../../assets/images/shield.png"
@@ -31,8 +31,11 @@ import sun from "../../../assets/images/sun.png"
 import pirat from "../../../assets/images/sun.png"
 import dragon from "../../../assets/images/dragon.png"
 import car from "../../../assets/images/car.png"
-import puzzles from "../../../assets/images/pirat.png"
+import puzzles from "../../../assets/images/puzzles.png"
 import heart from "../../../assets/images/heart.png"
+import gif from "../../../assets/images/gif.png"
+import friend from "../../../assets/images/friend.png"
+import mist from "../../../assets/images/mist.png"
 import { AnswerOptionType } from "../../../types/types"
 import { useMediaQuery } from "../../../hooks/useMediaQuery"
 
@@ -61,6 +64,9 @@ export const QuestionPage = React.memo(() => {
     pirat,
     car,
     dragon,
+    gif,
+    friend,
+    mist,
   }
 
   const { questionNumber, setQuestionNumber, answers, setAnswers } = useAppStore()
@@ -313,16 +319,16 @@ export const QuestionPage = React.memo(() => {
           )}
 
           <div className={s.qBtns}>
-            <QButton number={1} />
-            <QButton number={2} />
-            <QButton number={3} />
-            <QButton number={4} />
-            <QButton number={5} />
-            <QButton number={6} />
-            <QButton number={7} />
-            <QButton number={8} />
-            <QButton number={9} />
-            <QButton number={10} />
+            <QButton number={1} questionNumber={questionNumber} />
+            <QButton number={2} questionNumber={questionNumber} />
+            <QButton number={3} questionNumber={questionNumber} />
+            <QButton number={4} questionNumber={questionNumber} />
+            <QButton number={5} questionNumber={questionNumber} />
+            <QButton number={6} questionNumber={questionNumber} />
+            <QButton number={7} questionNumber={questionNumber} />
+            <QButton number={8} questionNumber={questionNumber} />
+            <QButton number={9} questionNumber={questionNumber} />
+            <QButton number={10} questionNumber={questionNumber} />
           </div>
 
           <div className={s.titleBlock}>

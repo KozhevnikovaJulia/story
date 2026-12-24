@@ -15,6 +15,7 @@ import { Photos } from "../../components/photos/Photos/Photos"
 import { FAQ } from "../../components/faq/FAQ/FAQ"
 import { useMediaQuery } from "../../../hooks/useMediaQuery"
 import { Link } from "react-scroll"
+import { Process } from "../../components/process/Process/Process"
 
 export const HomePage = React.memo(() => {
   const { answers, setAnswers, setQuestionNumber } = useAppStore()
@@ -84,7 +85,9 @@ export const HomePage = React.memo(() => {
               </div>
             )}
 
-            <div className={s.title}>{questionnaire[0].action}</div>
+            <div className={s.title} style={{ marginBottom: "20px" }}>
+              {questionnaire[0].action}
+            </div>
             <div className={s.answerOptions}>
               {questionnaire[0].answerOptions?.slice(0, 3).map(item => {
                 return (
@@ -127,11 +130,21 @@ export const HomePage = React.memo(() => {
           </div>
         </div>
 
-        <div className={`${s.block}`}>
+        <div className={`${s.block} ${s.processBlock}`}>
           <div className={s.titleBlock}>
             <div className={s.bigTitle}>От фото до сказки - рукой подать</div>
             <div className={s.title}>Одна фотография и несколько ответов - и у вас уникальная история про вашего малыша</div>
           </div>
+          <Process />
+
+          <Link activeClass="active" to="questionnaireBlock" spy={true} smooth={true} offset={50} duration={500}>
+            <ImgButton isDisabled={false} onClick={onClickCreateStory}>
+              <div className={s.btnContent}>
+                <span>Создать сказку</span>
+                <HiOutlineArrowRight size={30} className={`${s.faIcon} `} />
+              </div>
+            </ImgButton>
+          </Link>
         </div>
 
         {!isMobile && (
