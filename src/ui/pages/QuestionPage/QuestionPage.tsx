@@ -11,6 +11,15 @@ import { ImgButton } from "../../components/common/ImgButton/ImgButton"
 import { QButton } from "../../components/common/QButton/QButton"
 import { InputText } from "../../components/common/InputText/InputText"
 import { ImageDropzone } from "../../components/dropzone/ImageDropzone/ImageDropzone"
+import anime from "../../../assets/images/anime.png"
+import pixar from "../../../assets/images/pixar.png"
+import newYear from "../../../assets/images/newYear.png"
+import sovet from "../../../assets/images/sovet.png"
+import pencil from "../../../assets/images/pencil.png"
+import real from "../../../assets/images/real.png"
+import lion from "../../../assets/images/lion.png"
+import ok from "../../../assets/images/ok.png"
+import sand from "../../../assets/images/sand.png"
 import uni from "../../../assets/images/uni.png"
 import rocket from "../../../assets/images/rocket.png"
 import balet from "../../../assets/images/balet.png"
@@ -28,7 +37,7 @@ import dino from "../../../assets/images/dino.png"
 import palm from "../../../assets/images/palm.png"
 import lego from "../../../assets/images/lego.png"
 import sun from "../../../assets/images/sun.png"
-import pirat from "../../../assets/images/sun.png"
+import pirat from "../../../assets/images/pirat.png"
 import dragon from "../../../assets/images/dragon.png"
 import car from "../../../assets/images/car.png"
 import puzzles from "../../../assets/images/puzzles.png"
@@ -36,6 +45,7 @@ import heart from "../../../assets/images/heart.png"
 import gif from "../../../assets/images/gif.png"
 import friend from "../../../assets/images/friend.png"
 import mist from "../../../assets/images/mist.png"
+
 import { AnswerOptionType } from "../../../types/types"
 import { useMediaQuery } from "../../../hooks/useMediaQuery"
 
@@ -67,6 +77,15 @@ export const QuestionPage = React.memo(() => {
     gif,
     friend,
     mist,
+    anime,
+    pixar,
+    newYear,
+    sovet,
+    pencil,
+    real,
+    lion,
+    ok,
+    sand,
   }
 
   const { questionNumber, setQuestionNumber, answers, setAnswers } = useAppStore()
